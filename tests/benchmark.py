@@ -22,12 +22,17 @@ PAYLOAD_SIZES = {
 ITERATIONS = 1000
 
 def run_benchmarks():
-    """Runs TR-8 benchmarks and stores results for visualization."""
+    """Runs TR-8 benchmarks, prints numerical tables, and stores results for visualization."""
     algorithms = ["AES-GCM", "CHACHA20-POLY1305"]
     results = {algo: {} for algo in algorithms}
 
     for algo in algorithms:
-        print(f"Benchmarking {algo}...")
+        print(f"\n==========================================================================")
+        print(f" TR-8 Performance Evaluation: {algo} ({ITERATIONS} Iterations)")
+        print(f"==========================================================================")
+        print(f"{'Payload Size':<15} | {'Avg Protect (μs)':<18} | {'Avg Recover (μs)':<18} | {'Throughput (MB/s)':<18}")
+        print("-" * 75)
+
         key = AEADEngine.generate_key()
         engine = AEADEngine(algo, key)
 
@@ -63,7 +68,9 @@ def run_benchmarks():
                 "recover_us": avg_recover_us,
                 "throughput_mbps": throughput_mbps
             }
-    
+
+            print(f"{label:<15} | {avg_protect_us:<18.2f} | {avg_recover_us:<18.2f} | {throughput_mbps:<18.2f}")
+
     return results
 
 def plot_results(results):
@@ -89,7 +96,7 @@ def plot_results(results):
     
     plt.tight_layout()
     plt.savefig("throughput_comparison.png", dpi=300)
-    print("Saved 'throughput_comparison.png'")
+    print("\nSaved 'throughput_comparison.png'")
 
     # 2. Plot Latency (Protection vs Recovery) for 64 KiB
     fig2, ax2 = plt.subplots(figsize=(8, 6))
