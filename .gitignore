@@ -1,0 +1,5 @@
+venv/
+src/__pycache__/
+src/crypto/__pycache__/
+src/entities/__pycache__/
+tests/__pycache__/
