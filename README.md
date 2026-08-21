@@ -87,13 +87,11 @@ secure_subsystem/
 │
 ├── src/
 │   ├── crypto/
-│   │   ├── __init__.py
 │   │   ├── aead.py        # Unified AES-GCM / ChaCha20-Poly1305 engine
 │   │   ├── hkdf.py        # HKDF-SHA256 key derivation manager
 │   │   └── nonce.py       # Stateful 96-bit monotonic counter
 │   │
 │   ├── entities/
-│   │   ├── __init__.py
 │   │   ├── sender.py      # Sender entity & streaming generator
 │   │   ├── receiver.py    # Receiver entity, sliding window, streaming consumer
 │   │   └── malicious.py   # Active adversary / fuzzing utility
